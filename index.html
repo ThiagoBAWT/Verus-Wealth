@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verus Wealth — Estratégias que evoluem com você</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #0d7a5f;
+      --green-light: #0f8f6f;
+      --green-dark:  #0a5e48;
+      --green-pale:  rgba(13,122,95,0.08);
+      --green-glow:  rgba(13,122,95,0.25);
+      --navy:        #2C3E50;
+      --navy-dark:   #1a2634;
+      --text:        #1a2634;
+      --muted:       #5a6a7a;
+      --white:       #ffffff;
+      --off-white:   #f7faf9;
+      --border:      rgba(13,122,95,0.14);
+      --teal:        #4dd4a8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   'Helvetica Neue', Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 72px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo svg { height: 38px; width: auto; display: block; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green) !important;
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 7px;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px;
+      transition: background .2s, transform .2s !important;
+    }
+    .nav-cta:hover {
+      background: var(--green-dark) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: #0b1b26;
+      display: flex;
+      align-items: center;
+      padding: 130px 6% 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(77,212,168,0.12);
+      border: 1px solid rgba(77,212,168,0.3);
+      color: var(--teal);
+      padding: 6px 18px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 26px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .22s;
+    }
+    .btn-primary:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(13,122,95,0.45);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: all .22s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 52px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-val span { color: var(--teal); }
+    .stat-lbl {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SHARED SECTION ATOMS ────────────────────────── */
+    .section { padding: 108px 6%; }
+
+    .label-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .section-h2 {
+      font-size: clamp(28px, 3.2vw, 46px);
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+    }
+
+    .section-lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    .about { background: var(--off-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px 44px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(13,122,95,0.09);
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(13,122,95,0.06), transparent);
+      pointer-events: none;
+    }
+    .about-card-top {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--teal));
+      border-radius: 18px 18px 0 0;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+    }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .card-icon svg {
+      width: 24px; height: 24px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .about-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
+    .about-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      background: var(--green);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(13,122,95,0.35);
+    }
+    .about-badge .num { font-size: 22px; font-weight: 800; display: block; }
+    .about-badge .lbl { font-size: 11px; opacity: 0.8; letter-spacing: 0.5px; }
+
+    /* ── SERVICES ────────────────────────────────────── */
+    .services { background: var(--white); }
+
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .svc-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: all .25s;
+      background: var(--white);
+    }
+    .svc-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 10px 32px rgba(13,122,95,0.12);
+      transform: translateY(-4px);
+    }
+
+    .svc-icon {
+      width: 44px; height: 44px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .svc-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .svc-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+    .svc-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── VALUES ──────────────────────────────────────── */
+    .values {
+      background: linear-gradient(140deg, var(--navy-dark) 0%, #1e3548 60%, #163b2c 100%);
+    }
+
+    .values-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+    .values-header .label-chip { color: var(--teal); }
+    .values-header .section-h2 { color: #fff; }
+    .values-header .section-lead { color: rgba(255,255,255,0.55); max-width: 520px; }
+
+    .values-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .val-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 44px 36px;
+      transition: all .25s;
+    }
+    .val-card:hover {
+      background: rgba(13,122,95,0.12);
+      border-color: rgba(13,122,95,0.35);
+    }
+
+    .val-num {
+      font-size: 44px;
+      font-weight: 900;
+      color: rgba(13,122,95,0.22);
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+    .val-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .val-card p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.75;
+    }
+
+    /* ── MISSION ─────────────────────────────────────── */
+    .mission { background: var(--off-white); }
+
+    .mission-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .mission-quote {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 600;
+      color: var(--navy-dark);
+      line-height: 1.65;
+      border-left: 4px solid var(--green);
+      padding-left: 28px;
+    }
+
+    .mission-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 44px;
+    }
+
+    .mission-block + .mission-block { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+
+    .mission-block .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .mission-block p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    /* ── CTA ─────────────────────────────────────────── */
+    .cta {
+      background: var(--green);
+      padding: 96px 6%;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 3vw, 46px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+    .cta-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 44px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--green);
+      padding: 16px 38px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .22s;
+    }
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+
+    .cta-contacts {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+
+    .cta-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+    }
+    .cta-contact svg {
+      width: 17px; height: 17px;
+      stroke: rgba(255,255,255,0.65);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .cta-contact a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .cta-contact a:hover { color: #fff; text-decoration: underline; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy-dark);
+      padding: 44px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo svg { height: 30px; width: auto; display: block; }
+
+    footer p {
+      color: rgba(255,255,255,0.35);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 960px) {
+      .about-grid,
+      .mission-grid { grid-template-columns: 1fr; gap: 44px; }
+      .values-grid   { grid-template-columns: 1fr; gap: 20px; }
+      .nav-links     { display: none; }
+      .hero-stats    { gap: 28px; }
+      .about-badge   { bottom: -14px; right: -10px; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 72px 5%; }
+      .hero     { padding: 106px 5% 64px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 160" fill="none">
+      <g>
+        <path d="M40 35 V125" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 125 L100 35" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 35 V125" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 65 L85 85 L70 105 L55 85 Z" fill="#0d7a5f" opacity="0.85"/>
+      </g>
+      <g transform="translate(140, 0)">
+        <text x="0" y="78"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+          font-size="52" font-weight="800" letter-spacing="4" fill="#0d7a5f">VERUS</text>
+        <text x="2" y="118"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+          font-size="26" font-weight="400" letter-spacing="12" fill="#2C3E50">WEALTH</text>
+      </g>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Multi Family Office Independente
+    </div>
+    <h1>Estratégias que<br><em>evoluem com você</em></h1>
+    <p class="hero-lead">Planejamento patrimonial vivo para famílias e empresários que buscam uma gestão integrada, além dos investimentos tradicionais.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.28 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.19 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l1.46-1.46a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Agendar Conversa
+      </a>
+      <a href="#especialidades" class="btn-ghost">Ver Especialidades</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">R$ <span>2M–10M</span></div>
+        <div class="stat-lbl">Ticket Mínimo</div>
+      </div>
+      <div>
+        <div class="stat-val"><span>10</span></div>
+        <div class="stat-lbl">Especialidades</div>
+      </div>
+      <div>
+        <div class="stat-val"><span>100%</span></div>
+        <div class="stat-lbl">Independente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section about" id="sobre">
+  <div class="about-grid">
+    <div>
+      <span class="label-chip">Nossa Filosofia</span>
+      <h2 class="section-h2">Não acreditamos em carteiras estáticas</h2>
+      <p class="section-lead">Acreditamos em planejamento patrimonial vivo, que evolui conforme a vida, os objetivos e os desafios de cada família.</p>
+      <p class="section-lead" style="margin-top: 16px;">Nossa missão é ajudar famílias e empresários a tomar melhores decisões patrimoniais por meio de planejamento contínuo, soluções integradas e acompanhamento próximo em cada fase da vida.</p>
+    </div>
+    <div style="position:relative;">
+      <div class="about-card">
+        <div class="about-card-top"></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Planejamento Integrado</h3>
+        <p>Visão completa do seu patrimônio: investimentos, holding, sucessão e proteção patrimonial reunidos em uma única estratégia coerente.</p>
+      </div>
+      <div class="about-badge">
+        <span class="num">100%</span>
+        <span class="lbl">Independente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="section services" id="especialidades">
+  <div class="services-header">
+    <span class="label-chip">O que oferecemos</span>
+    <h2 class="section-h2">Especialidades</h2>
+    <p class="section-lead">Soluções completas para cada dimensão do seu patrimônio.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <h3>Renda Fixa</h3>
+      <p>Proteção e rendimento com eficiência tributária</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      <h3>Renda Variável</h3>
+      <p>Ações e ativos de crescimento com gestão ativa</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>Multimercado</h3>
+      <p>Diversificação estratégica em múltiplas classes</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Previdência</h3>
+      <p>Planejamento de longo prazo com benefícios fiscais</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Internacional / Offshore</h3>
+      <p>Diversificação global e proteção cambial</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Sucessório / Holding</h3>
+      <p>Proteção e perpetuação do patrimônio familiar</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <h3>Crédito Privado</h3>
+      <p>Acesso a oportunidades de crédito estruturado</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </div>
+      <h3>Câmbio & Hedge</h3>
+      <p>Proteção contra volatilidade cambial e geopolítica</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+      <h3>Private Equity</h3>
+      <p>Participação em empresas privadas de alto crescimento</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Imobiliário</h3>
+      <p>Fundos e ativos imobiliários integrados ao portfólio</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── VALUES ── -->
+<section class="section values" id="valores">
+  <div class="values-header">
+    <span class="label-chip">Nossos Princípios</span>
+    <h2 class="section-h2">Valores que guiam cada decisão</h2>
+    <p class="section-lead">Construímos relações de longo prazo com base em princípios sólidos e alinhamento total de interesses.</p>
+  </div>
+  <div class="values-grid">
+    <div class="val-card">
+      <div class="val-num">01</div>
+      <h3>Clareza</h3>
+      <p>Comunicação transparente em cada etapa. Você sempre sabe onde está seu patrimônio e por quê cada decisão foi tomada.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">02</div>
+      <h3>Confiança</h3>
+      <p>Somos independentes, sem conflito de interesses. Nossas recomendações refletem exclusivamente o que é melhor para você.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">03</div>
+      <h3>Responsabilidade</h3>
+      <p>Tratamos seu patrimônio como se fosse nosso. Cada decisão é tomada com o rigor e o cuidado que sua família merece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION ── -->
+<section class="section mission">
+  <div class="mission-grid">
+    <div>
+      <span class="label-chip">Nossa Visão</span>
+      <blockquote class="mission-quote">
+        "Redefinir a forma como as pessoas administram sua riqueza, substituindo soluções fragmentadas por uma visão integrada, humana e adaptável ao longo da vida."
+      </blockquote>
+    </div>
+    <div class="mission-box">
+      <div class="mission-block">
+        <div class="lbl">Missão</div>
+        <p>Ajudar famílias e empresários a tomar melhores decisões patrimoniais por meio de planejamento contínuo, soluções integradas e acompanhamento próximo em cada fase da vida.</p>
+      </div>
+      <div class="mission-block">
+        <div class="lbl">Para quem</div>
+        <p>Empresários, executivos e famílias com patrimônio entre R$ 2M e R$ 10M que valorizam planejamento de longo prazo e buscam gestão patrimonial integrada, além dos investimentos tradicionais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta" id="contato">
+  <h2>Pronto para uma gestão patrimonial diferente?</h2>
+  <p class="cta-sub">Agende uma conversa sem compromisso com Felipe Barão Mulattieri</p>
+  <a href="https://wa.me/5551994661316" class="btn-white" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Agendar Agora
+  </a>
+  <div class="cta-contacts">
+    <div class="cta-contact">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.28 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.19 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l1.46-1.46a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <a href="https://wa.me/5551994661316" target="_blank" rel="noopener">(51) 99466-1316</a>
+    </div>
+    <div class="cta-contact">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <a href="mailto:pebaraoo@gmail.com">pebaraoo@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 160" fill="none">
+      <g>
+        <path d="M40 35 V125" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 125 L100 35" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 35 V125" stroke="#0d7a5f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 65 L85 85 L70 105 L55 85 Z" fill="#0d7a5f" opacity="0.85"/>
+      </g>
+      <g transform="translate(140, 0)">
+        <text x="0" y="78"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+          font-size="52" font-weight="800" letter-spacing="4" fill="#ffffff">VERUS</text>
+        <text x="2" y="118"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+          font-size="26" font-weight="400" letter-spacing="12" fill="rgba(255,255,255,0.45)">WEALTH</text>
+      </g>
+    </svg>
+  </div>
+  <p>© 2026 Verus Wealth. Multi Family Office Independente.</p>
+  <div class="footer-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#contato">Contato</a>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  const canvas = document.getElementById('hero-canvas');
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+
+  const VS = `
+    attribute vec2 a_pos;
+    void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+  `;
+
+  // Animated mesh-gradient shader — 4 floating color blobs blended with
+  // inverse-distance weighting, matching the Verus Wealth brand palette.
+  const FS = `
+    precision mediump float;
+    uniform float u_time;
+    uniform vec2  u_res;
+
+    // Minimal HSL → RGB (h in [0,1])
+    vec3 hsl(float h, float s, float l) {
+      vec3 rgb = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+      return l + s * (rgb - 0.5) * (1.0 - abs(2.0 * l - 1.0));
+    }
+
+    // Value noise for subtle distortion
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),
+                 mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_res;
+      uv.y = 1.0 - uv.y;
+      float t = u_time * 0.35;
+
+      // Subtle noise distortion (mimics shader distortion=0.8, swirl=0.1)
+      float d = 0.08;
+      float nx = noise(uv * 2.2 + t * 0.4) - 0.5;
+      float ny = noise(uv * 2.2 + t * 0.4 + vec2(5.3, 9.1)) - 0.5;
+      vec2 dist = uv + vec2(nx, ny) * d;
+
+      // 4 gradient control points that drift slowly
+      vec2 p1 = vec2(0.20 + 0.16 * sin(t * 0.31),        0.25 + 0.14 * cos(t * 0.23));
+      vec2 p2 = vec2(0.78 + 0.13 * cos(t * 0.27),        0.38 + 0.16 * sin(t * 0.39));
+      vec2 p3 = vec2(0.52 + 0.20 * sin(t * 0.19 + 1.57), 0.70 + 0.11 * cos(t * 0.43));
+      vec2 p4 = vec2(0.18 + 0.11 * cos(t * 0.44),        0.78 + 0.17 * sin(t * 0.17));
+
+      // Brand palette: deep navy → dark green → brand green → teal
+      vec3 c1 = hsl(0.583, 0.60, 0.11); // #0c1b2e  deep navy
+      vec3 c2 = hsl(0.447, 0.82, 0.14); // #063324  dark forest green
+      vec3 c3 = hsl(0.434, 0.72, 0.27); // #0d7a5f  brand green
+      vec3 c4 = hsl(0.464, 0.58, 0.44); // #38c49a  teal accent
+
+      // Inverse-distance-weighted color blend (the mesh gradient core)
+      float e = 2.4;
+      float w1 = 1.0 / (pow(distance(dist, p1), e) + 0.001);
+      float w2 = 1.0 / (pow(distance(dist, p2), e) + 0.001);
+      float w3 = 1.0 / (pow(distance(dist, p3), e) + 0.001);
+      float w4 = 1.0 / (pow(distance(dist, p4), e) + 0.001);
+      float wt = w1 + w2 + w3 + w4;
+
+      vec3 col = (c1 * w1 + c2 * w2 + c3 * w3 + c4 * w4) / wt;
+
+      // Subtle radial vignette toward edges
+      float vig = 1.0 - 0.38 * pow(length(uv - 0.5) * 1.7, 2.0);
+      col *= vig;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  // Full-screen triangle strip quad
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const posLoc = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes  = gl.getUniformLocation(prog, 'u_res');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth  * (window.devicePixelRatio || 1);
+    canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+
+  const t0 = performance.now();
+  let raf;
+
+  function render() {
+    gl.uniform1f(uTime, (performance.now() - t0) / 1000);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    raf = requestAnimationFrame(render);
+  }
+
+  // Pause rendering when hero scrolls out of view
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!raf) render(); }
+    else { cancelAnimationFrame(raf); raf = null; }
+  });
+  io.observe(canvas);
+
+  render();
+})();
+</script>
+</body>
+</html>
